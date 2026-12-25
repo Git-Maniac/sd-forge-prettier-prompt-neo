@@ -159,7 +159,7 @@ def tokenize_word(tokenizer, word):
 
 
 # turns the text into a list of tokens, every token with the position of its word in the text
-# an item is (token id, position), or (None, None) for BREAK
+# an item is (token id, position), or (None, position behind the word) for BREAK
 def tokenize_with_positions(engine, text):
     from backend.text_processing import parsing
 
@@ -173,10 +173,10 @@ def tokenize_with_positions(engine, text):
     cursor = 0    # the position in the original text, the parts are found one after the other
     for part, weight in parts:
         if part == "BREAK" and weight == -1:
-            items.append((None, None))
             found = text.find("BREAK", cursor)
             if found != -1:
                 cursor = found + 5
+            items.append((None, cursor))    # the position is used for a block that stays empty
             continue
 
         # the part has no brackets and no weights any more, so for every character of the part
@@ -244,12 +244,38 @@ def find_chunk_starts(text, size=75):
     if engine is None:
         return []
 
+    original = text    # same length as the blanked text, so the positions fit to both
     text = blank_out(text)
     items = tokenize_with_positions(engine, text)
     chunks = split_into_chunks(items, engine, size)
 
-    # block 1 starts at 0, so only the other blocks are listed (empty blocks have no start)
-    return [chunk[0][1] for chunk in chunks[1:] if chunk]
+    # block 1 starts at 0, so only the other blocks are listed
+    starts = set(chunk[0][1] for chunk in chunks[1:] if chunk)
+
+    # A block behind a BREAK starts at the first visible character behind it, not at its first token.
+    # Otherwise the line is too late when the next text is not counted, for example {|a|b} (its
+    # first choice is empty) or a comment, or when there is no token yet (BREAK and Enter).
+    for index, (token, position) in enumerate(items):
+        if token is not None:
+            continue
+
+        # the line of the first token of this block is not needed any more
+        if index + 1 < len(items) and items[index + 1][0] is not None:
+            starts.discard(items[index + 1][1])
+
+        visible = re.search(r"\S", original[position:])
+        if visible is not None:
+            starts.add(position + visible.start())
+            continue
+
+        # nothing visible behind the BREAK: the block starts in the next line, or at the end of the text
+        line_end = text.find("\n", position)
+        if line_end == -1:
+            starts.add(len(text))
+        else:
+            starts.add(line_end + 1)
+
+    return sorted(starts)
 
 
 def add_api(demo, app):

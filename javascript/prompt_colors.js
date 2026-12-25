@@ -815,6 +815,10 @@
         }
 
         // one extra space, so an empty last line has the same height as in the field
+        // (a block can start there, for example in the empty line behind a BREAK: then it gets the line)
+        if (starts.has(text.length)) {
+            return html + '<span class="pc-chunk-start"> </span>';
+        }
         return html + " ";
     }
 

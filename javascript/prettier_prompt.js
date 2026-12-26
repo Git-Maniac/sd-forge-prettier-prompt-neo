@@ -1,4 +1,4 @@
-// Prompt Colors: colors special characters and words in the prompt fields.
+// Prettier Prompt: colors special characters and words in the prompt fields.
 //
 // WHAT IS COLORED
 //   { } ( ) [ ] < >   brackets (each type has its own color, the text between < > too)
@@ -9,7 +9,7 @@
 //   :1.2              a colon with a number behind it (weights)
 //   75 token blocks   a horizontal line over the text line where a block of 75 tokens starts
 //                     (75 is the default, the size can be changed in the settings)
-//                     (the server counts the tokens, see scripts/prompt_colors_chunks.py)
+//                     (the server counts the tokens, see scripts/prettier_prompt_chunks.py)
 //   BREAK, AND, ...   keywords (the list is in the settings)
 //   empty commas      a comma that only has spaces between it and the comma before (,, or , ,)
 //                     gets the "bracket unbalanced" color, the first comma stays normal
@@ -20,13 +20,13 @@
 //                     partner get a frame (the color is in the settings, an empty or invalid color = off)
 //   __name__          wildcards (from the first __ to the next __)
 //   hover popup       when the mouse rests on a word, a popup shows its tag, category, posts and aliases
-//                     from the tag file of this extension (see scripts/prompt_colors_tags.py)
+//                     from the tag file of this extension (see scripts/prettier_prompt_tags.py)
 //   # ... and // ...  comment until the end of the line
 //   /* ... */         comment (can be over several lines)
 //
 // WHERE THE COLORS ARE SET
-//   In the WebUI:  Settings -> Extensions -> Prompt Colors
-//   (the default colors are in scripts/prompt_colors_settings.py)
+//   In the WebUI:  Settings -> Extensions -> Prettier Prompt
+//   (the default colors are in scripts/prettier_prompt_settings.py)
 //
 // HOW IT WORKS
 //   A text field cannot show colored text. So a second element (the "backdrop")
@@ -61,7 +61,7 @@
         "hires_prompt", "hires_neg_prompt",
     ];
 
-    // names of the colors (same names as in scripts/prompt_colors_settings.py)
+    // names of the colors (same names as in scripts/prettier_prompt_settings.py)
     const COLOR_NAMES = ["curly", "round", "square", "angle", "pipe", "dollar", "percent", "comment", "wildcard", "keyword", "weight", "error"];
 
     // all settings fields that are painted with the color written in them
@@ -113,13 +113,13 @@
         if (settings !== null) {
             return settings;    // read already
         }
-        if (typeof opts === "undefined" || !("prompt_colors_error" in opts)) {
+        if (typeof opts === "undefined" || !("prettier_prompt_error" in opts)) {
             return null;    // the WebUI has not loaded the settings yet
         }
 
         settings = {};
         for (const key in opts) {
-            if (!key.startsWith("prompt_colors_")) {
+            if (!key.startsWith("prettier_prompt_")) {
                 continue;
             }
             settings[key] = opts[key];
@@ -127,14 +127,14 @@
         return settings;
     }
 
-    // the value of one setting, for example getSetting("timer") is the setting prompt_colors_timer
+    // the value of one setting, for example getSetting("timer") is the setting prettier_prompt_timer
     // (undefined if the settings are not loaded yet)
     function getSetting(name) {
         const all = getSettings();
         if (all === null) {
             return undefined;
         }
-        return all["prompt_colors_" + name];
+        return all["prettier_prompt_" + name];
     }
 
     // a setting that is a number of 0 or more, or -1 = off
@@ -376,10 +376,10 @@
         }
 
         // put the css into a <style> element (it is created the first time)
-        let style = document.getElementById("prompt-colors-style");
+        let style = document.getElementById("prettier-prompt-style");
         if (!style) {
             style = document.createElement("style");
-            style.id = "prompt-colors-style";
+            style.id = "prettier-prompt-style";
             document.head.appendChild(style);
         }
         style.textContent = css;
@@ -916,7 +916,7 @@
         field.chunkTimer = setTimeout(async function () {
             const sentText = field.textarea.value;
             try {
-                const response = await fetch("/prompt_colors/chunks", {
+                const response = await fetch("/prettier_prompt/chunks", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ text: sentText, size: getChunkSize() }),
@@ -1104,14 +1104,14 @@
 
     // colors one field of the settings page with the color that is written in it
     function paintSettingField(name) {
-        const field = getRoot().querySelector(`#setting_prompt_colors_${name} input, #setting_prompt_colors_${name} textarea`);
+        const field = getRoot().querySelector(`#setting_prettier_prompt_${name} input, #setting_prettier_prompt_${name} textarea`);
         if (!field) {
             return;    // the settings page is not there
         }
 
         // paint again whenever something is typed into the field (this is added only once)
-        if (!field.dataset.promptColorsPaint) {
-            field.dataset.promptColorsPaint = "1";
+        if (!field.dataset.prettierPromptPaint) {
+            field.dataset.prettierPromptPaint = "1";
             field.addEventListener("input", function () {
                 paintSettingField(name);
             });
@@ -1135,7 +1135,7 @@
     // ===============================================================
     // 8c. Hover popup: tag info from the tag file of this extension
     // ===============================================================
-    // When the mouse rests on a word in a prompt field, the server (scripts/prompt_colors_tags.py)
+    // When the mouse rests on a word in a prompt field, the server (scripts/prettier_prompt_tags.py)
     // looks it up in the tag file of this extension. If it is found,
     // a small popup shows the source, the tag, the category, the number of posts and the aliases.
     //
@@ -1412,11 +1412,11 @@
 
     // asks the server about the character at "position" of the text
     // gives the answer, or null if the server did not answer
-    // (the server finds the word at the position and looks it up, see scripts/prompt_colors_tags.py)
+    // (the server finds the word at the position and looks it up, see scripts/prettier_prompt_tags.py)
     async function askServer(text, position) {
         // the whole text is sent, because the server needs it to find the start and the end of the tag
         try {
-            const response = await fetch("/prompt_colors/tag", {
+            const response = await fetch("/prettier_prompt/tag", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ text: text, position: position }),
@@ -1608,7 +1608,7 @@
         wrapTagComplete();
 
         // color the fields of the settings page (only if this page exists)
-        if (getRoot().querySelector("#column_settings_prompt_colors")) {
+        if (getRoot().querySelector("#column_settings_prettier_prompt")) {
             for (const name of PAINTED_SETTINGS) {
                 paintSettingField(name);
             }

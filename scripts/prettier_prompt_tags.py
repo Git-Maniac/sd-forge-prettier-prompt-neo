@@ -5,7 +5,7 @@
 #   keeping it here means the browser never has to load it. The browser only sends one small request.
 #
 # The browser asks this small API (the text of the prompt field and the position under the mouse):
-#     POST /prompt_colors/tag    {"text": "1girl, long hair", "position": 9}
+#     POST /prettier_prompt/tag    {"text": "1girl, long hair", "position": 9}
 # The word at that position is found here ("long hair", then "long") and looked up. The answer is
 # the lines of the popup, ready to show:
 #     {"show": true, "lines": [["pc-tip-source", "danbooru"], ["pc-tip-tag", "long_hair"], ...]}
@@ -15,7 +15,7 @@
 # If the function is switched off (see load_file) the answer is {"show": false, "off": true}.
 #
 # The file is in the "tags" folder of this extension, it is chosen in the settings ("Tag file", option
-# prompt_colors_tag_file, see prompt_colors_settings.py). Three files are supported: danbooru, e621 and both together.
+# prettier_prompt_tag_file, see prettier_prompt_settings.py). Three files are supported: danbooru, e621 and both together.
 # Every line of the file is:   tag, category number, number of posts, "alias1,alias2,..."
 
 import csv
@@ -520,7 +520,7 @@ def read_tag_file(path):
 # (the message tells the user WHY there is no popup, otherwise it would look like a bug)
 def switch_off(reason):
     state["off"] = True
-    print("[Prompt Colors] " + reason + ": the tag popup is off")
+    print("[Prettier Prompt] " + reason + ": the tag popup is off")
 
 
 # Checks the tag file that is chosen in the settings (it is read ONCE, at the first look up, see load_file).
@@ -533,7 +533,7 @@ def switch_off(reason):
 def find_tag_file():
     # only the name of the file, never a path: the value comes from a settings file that can be changed,
     # and a path like "..\..\secret.csv" must not lead out of the tags folder
-    file_name = os.path.basename(str(getattr(shared.opts, "prompt_colors_tag_file", "") or ""))
+    file_name = os.path.basename(str(getattr(shared.opts, "prettier_prompt_tag_file", "") or ""))
 
     path = os.path.join(TAGS_DIR, file_name)
     if file_name == "" or not os.path.isfile(path):
@@ -552,7 +552,7 @@ def read_everything(file_name):
     state["symbols"] = build_symbol_list(tags)
     state["site"] = pick_site(file_name)
     state["loaded"] = True    # set last: only now a look up may use the dictionaries
-    print(f"[Prompt Colors] tag file loaded: {file_name} ({len(tags)} tags)")
+    print(f"[Prettier Prompt] tag file loaded: {file_name} ({len(tags)} tags)")
     return True
 
 
@@ -730,13 +730,13 @@ def answer_request(payload):
 # ===============================================================
 
 def add_api(demo, app):
-    @app.post("/prompt_colors/tag")
+    @app.post("/prettier_prompt/tag")
     def tag_route(payload: dict = Body(...)):
         # an error here must never break the WebUI or the prompt field: the user just gets no popup
         try:
             return answer_request(payload)
         except Exception as error:
-            print(f"[Prompt Colors] tag search failed: {error}")
+            print(f"[Prettier Prompt] tag search failed: {error}")
             return {"show": False}
 
 

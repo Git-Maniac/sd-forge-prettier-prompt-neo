@@ -8,10 +8,10 @@ textarea.pc-field {
     -ms-overflow-style: auto !important;
 }
 
-/* Layout of the settings page "Prompt Colors": several narrow fields side by side */
+/* Layout of the settings page "Prettier Prompt": several narrow fields side by side */
 
 /* the page is a grid, each field is at least 260px wide */
-#column_settings_prompt_colors {
+#column_settings_prettier_prompt {
     display: grid !important;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 8px 16px;
@@ -19,17 +19,17 @@ textarea.pc-field {
 }
 
 /* Gradio can put the fields into a "form" box, then the fields are placed directly in the grid */
-#column_settings_prompt_colors > .form {
+#column_settings_prettier_prompt > .form {
     display: contents !important;
 }
 
 /* row 1: only two fields side by side: the keyword color in the first column, and right of it the keyword
    list, which goes on to the end of the row. All other fields start in row 2. */
-#setting_prompt_colors_keyword {
+#setting_prettier_prompt_keyword {
     order: -2;
     grid-column: 1;
 }
-#setting_prompt_colors_keywords {
+#setting_prettier_prompt_keywords {
     order: -1;
     /* from the second column to the last one (the last line number is -1) */
     grid-column: 2 / -1;
@@ -37,16 +37,16 @@ textarea.pc-field {
 
 /* the pipe color field starts a new row (first column). It keeps its place in the order of the colors,
    so the fields after it follow it in the same row. */
-#setting_prompt_colors_pipe {
+#setting_prettier_prompt_pipe {
     grid-column: 1;
 }
 
 /* the weight color field is alone in its row: it starts a new row (first column), and the wildcard color field
    behind it starts the next row (first column), so nothing else can be placed next to the weight field */
-#setting_prompt_colors_weight {
+#setting_prettier_prompt_weight {
     grid-column: 1;
 }
-#setting_prompt_colors_wildcard {
+#setting_prettier_prompt_wildcard {
     grid-column: 1;
 }
 
@@ -55,17 +55,17 @@ textarea.pc-field {
    The unbalanced field has the order 1, so it comes behind it (without this it would come before it, because
    it is earlier in the page). Both with the same order 1 are the unbalanced field and the chunk line color
    field: the unbalanced field is earlier in the page, so it stays in front of it. */
-#setting_prompt_colors_pair_highlight_color {
+#setting_prettier_prompt_pair_highlight_color {
     grid-column: 1;
 }
-#setting_prompt_colors_error {
+#setting_prettier_prompt_error {
     order: 1;
 }
 
-/* the labels of the pair field and the unbalanced field have two lines (a line break is in the text, see prompt_colors_settings.py).
+/* the labels of the pair field and the unbalanced field have two lines (a line break is in the text, see prettier_prompt_settings.py).
    Without this rule the browser would show the line break as a space. */
-#setting_prompt_colors_pair_highlight_color [data-testid="block-info"],
-#setting_prompt_colors_error [data-testid="block-info"] {
+#setting_prettier_prompt_pair_highlight_color [data-testid="block-info"],
+#setting_prettier_prompt_error [data-testid="block-info"] {
     white-space: pre-line;
 }
 
@@ -74,28 +74,28 @@ textarea.pc-field {
    second: the popup delay field starts a new row (first column), the tag file dropdown is right of it
    third:  the color response delay (timer) field, alone in its row
    last:   the general hint text */
-#setting_prompt_colors_chunk_line_color {
+#setting_prettier_prompt_chunk_line_color {
     order: 1;
     grid-column: 1;
 }
-#setting_prompt_colors_chunk_size {
+#setting_prettier_prompt_chunk_size {
     order: 2;
 }
-#setting_prompt_colors_tag_delay {
+#setting_prettier_prompt_tag_delay {
     order: 4;
     grid-column: 1;    /* a definite column makes the field start a new row */
 }
 
 /* the hint texts: no frame and no box around the text, the text is bold */
-#setting_prompt_colors_color_hint,
-#setting_prompt_colors_wildcard_hint {
+#setting_prettier_prompt_color_hint,
+#setting_prettier_prompt_wildcard_hint {
     border: none !important;
     box-shadow: none !important;
     background: transparent !important;
     font-weight: bold;
 }
-#setting_prompt_colors_color_hint *,
-#setting_prompt_colors_wildcard_hint * {
+#setting_prettier_prompt_color_hint *,
+#setting_prettier_prompt_wildcard_hint * {
     border: none !important;
     box-shadow: none !important;
     background: transparent !important;
@@ -103,10 +103,10 @@ textarea.pc-field {
 }
 
 /* the wildcard hint is in the next cell right of the wildcard color field (it is added right behind it in
-   prompt_colors_settings.py), at the bottom of the row.
+   prettier_prompt_settings.py), at the bottom of the row.
    It is then moved 12px further down (position relative: only the picture moves, the row keeps its height),
    so that its text is in line with the text of the field on the left. A bigger number moves it further down. */
-#setting_prompt_colors_wildcard_hint {
+#setting_prettier_prompt_wildcard_hint {
     align-self: end;
     position: relative;
     top: 12px;
@@ -114,55 +114,55 @@ textarea.pc-field {
 
 /* the tag file dropdown is right of the popup delay field. It is two columns wide (at least 536px), so that the
    whole name of the longest file is readable. A bigger number makes it wider. */
-#setting_prompt_colors_tag_file {
+#setting_prettier_prompt_tag_file {
     order: 5;
     grid-column: span 2;
 }
 
-/* the label of the dropdown has two lines (a line break is in the text, see prompt_colors_settings.py), like the
+/* the label of the dropdown has two lines (a line break is in the text, see prettier_prompt_settings.py), like the
    label of the popup delay field, so both input boxes are at the same height. Without this rule the browser
    would show the line break as a space. */
-#setting_prompt_colors_tag_file [data-testid="block-info"] {
+#setting_prettier_prompt_tag_file [data-testid="block-info"] {
     white-space: pre-line;
 }
 
 /* the input boxes of the popup delay field and the tag file dropdown have the same height (36px).
    The delay field is a number input, so the input itself is set. The dropdown box is the element with the
    class "wrap" (the input is inside of it), so this one is set, and the inner parts fill it. */
-#setting_prompt_colors_tag_delay input[type="number"],
-#setting_prompt_colors_tag_file .wrap {
+#setting_prettier_prompt_tag_delay input[type="number"],
+#setting_prettier_prompt_tag_file .wrap {
     height: 36px !important;
     min-height: 36px !important;
     box-sizing: border-box;
 }
-#setting_prompt_colors_tag_file .wrap-inner {
+#setting_prettier_prompt_tag_file .wrap-inner {
     height: 100% !important;
     min-height: 0 !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     align-items: center;
 }
-#setting_prompt_colors_tag_file input {
+#setting_prettier_prompt_tag_file input {
     height: 100% !important;
 }
 
 /* the dropdown box is about 8px lower than the box of the delay field (the gap under its label is bigger).
    position relative moves only the picture of the box, the layout stays the same. A bigger number moves it
    further up. */
-#setting_prompt_colors_tag_file .wrap {
+#setting_prettier_prompt_tag_file .wrap {
     position: relative;
     top: -8px;
 }
 
 /* the response delay (timer) field is alone in its row: it starts a new row (first column), and the general
    hint text behind it is as wide as the whole row, so nothing else can be placed next to the field */
-#setting_prompt_colors_timer {
+#setting_prettier_prompt_timer {
     order: 6;
     grid-column: 1;
 }
 
 /* the general hint text is the very last line, as wide as the whole row */
-#setting_prompt_colors_color_hint {
+#setting_prettier_prompt_color_hint {
     order: 7;
     grid-column: 1 / -1;
 }

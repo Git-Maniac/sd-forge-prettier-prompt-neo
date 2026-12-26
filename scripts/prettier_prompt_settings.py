@@ -1,5 +1,5 @@
-# Settings page of the Prompt Colors extension.
-# In the WebUI: Settings -> Extensions -> Prompt Colors
+# Settings page of the Prettier Prompt extension.
+# In the WebUI: Settings -> Extensions -> Prettier Prompt
 #
 # Each line is: name, text in the settings (with a fixed hint), color used at the start.
 # The hint in the text is NOT changed automatically. If you change a color
@@ -22,7 +22,7 @@ TAGS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 
 
 # the .csv files in the tags folder: these are the files that can be chosen for the popup, so a chosen file always exists
-# (the file name tells the code which site it is from: danbooru, e621 or both, see scripts/prompt_colors_tags.py)
+# (the file name tells the code which site it is from: danbooru, e621 or both, see scripts/prettier_prompt_tags.py)
 def list_tag_files():
     if not os.path.isdir(TAGS_DIR):
         return []
@@ -68,33 +68,33 @@ def add_hint(key, text, section):
 
 
 def on_ui_settings():
-    section = ("prompt_colors", "Prompt Colors")
+    section = ("prettier_prompt", "Prettier Prompt")
 
     # the words that get the "keyword" color, separated by commas
     shared.opts.add_option(
-        "prompt_colors_keywords",
+        "prettier_prompt_keywords",
         shared.OptionInfo(KEYWORDS, "Keywords  (separated by commas)", section=section),
     )
 
     for name, label, color in COLORS:
         shared.opts.add_option(
-            "prompt_colors_" + name,
+            "prettier_prompt_" + name,
             shared.OptionInfo(color, label, section=section),
         )
 
         # the wildcards are filled in by the extension Dynamic Prompts, so a hint stands right of the field
         if name == "wildcard":
-            add_hint("prompt_colors_wildcard_hint", 'Wildcards needs extension "sd-dynamic-prompts-neo"', section)
+            add_hint("prettier_prompt_wildcard_hint", 'Wildcards needs extension "sd-dynamic-prompts-neo"', section)
 
     # how many tokens one block has (75 is the size of CLIP, only change it for tests)
     # 0 or an empty field switches the lines between the chunks off
     shared.opts.add_option(
-        "prompt_colors_chunk_size",
+        "prettier_prompt_chunk_size",
         shared.OptionInfo(75, "Chunk block token count  (0=off, default 75)", section=section),
     )
 
     shared.opts.add_option(
-        "prompt_colors_chunk_line_color",
+        "prettier_prompt_chunk_line_color",
         shared.OptionInfo("#ff9900", "Chunk block line color  (default #ff9900)", section=section),
     )
 
@@ -102,14 +102,14 @@ def on_ui_settings():
     # (an empty or invalid color switches the highlight off)
     # (the label has two lines, so the input box is as high as the one of the neighbor field, see style.css)
     shared.opts.add_option(
-        "prompt_colors_pair_highlight_color",
+        "prettier_prompt_pair_highlight_color",
         shared.OptionInfo("#7b818a", "Bracket pair background color\n(default #7b818a)", section=section),
     )
 
     # how often the prompt fields are checked for text that a program changed
     # (paste, autocomplete)
     shared.opts.add_option(
-        "prompt_colors_timer",
+        "prettier_prompt_timer",
         shared.OptionInfo(500, "Color response delay in ms  (-1=off, default 500ms)", section=section),
     )
 
@@ -119,7 +119,7 @@ def on_ui_settings():
     # -1 or an empty field = no popup (0 = at once)
     # (gr.Number is set by hand, so that the lowest value can be -1 and the arrow buttons change it by 1)
     shared.opts.add_option(
-        "prompt_colors_tag_delay",
+        "prettier_prompt_tag_delay",
         shared.OptionInfo(500, "Tag word popup delay in ms  (-1=off, default 500ms)", gr.Number, {"step": 1, "minimum": -1, "precision": 0}, section=section),
     )
 
@@ -128,12 +128,12 @@ def on_ui_settings():
     # (the label has two lines, so the input box is as high as the one of the delay field, see style.css)
     tag_files = list_tag_files()
     shared.opts.add_option(
-        "prompt_colors_tag_file",
+        "prettier_prompt_tag_file",
         shared.OptionInfo(pick_default_file(tag_files), "Tag word reference file\n(requires restart)", gr.Dropdown, {"choices": tag_files}, section=section),
     )
 
     # last line: the general hint text
-    add_hint("prompt_colors_color_hint", "In general an empty, invalid or negative value disables that function", section)
+    add_hint("prettier_prompt_color_hint", "In general an empty, invalid or negative value disables that function", section)
 
 
 script_callbacks.on_ui_settings(on_ui_settings)

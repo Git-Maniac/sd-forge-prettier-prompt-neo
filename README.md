@@ -1,10 +1,10 @@
-# SD Forge Prompt Colors Neo Extension for Forge-Neo
+# SD Forge Prettier Prompt Neo Extension for Forge-Neo
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![Gradio](https://img.shields.io/badge/Gradio-supported-orange.svg)
 
-**sd-forge-prompt-colors-neo** is a seamless extension for [sd-webui-forge-neo](https://github.com/Haoming02/sd-webui-forge-classic)
+**sd-forge-prettier-prompt-neo** is a seamless extension for [sd-webui-forge-neo](https://github.com/Haoming02/sd-webui-forge-classic)
 
 Prettier prompts with colorful tags. Brackets, keywords, weights, wildcards, comments and more are colored in the prompt boxes (txt2img, img2img and the hires prompts, positive and negative). All colors can be changed in the settings. When the mouse rests on a word, a popup shows the tag info (source, category, number of posts, aliases) from the tag file in the `tags` folder of this extension.
 
@@ -21,7 +21,7 @@ It supports:
 Go to the `extensions` folder of the WebUI and run:
 
 ```
-git clone https://github.com/Git-Maniac/sd-forge-prompt-colors-neo.git
+git clone https://github.com/Git-Maniac/sd-forge-prettier-prompt-neo.git
 ```
 
 Then restart the WebUI.
@@ -35,7 +35,7 @@ The extension works alone. These parts need other extensions or files of the Web
 
 ## Colors and functions
 
-All colors are set in **Settings -> Extensions -> Prompt Colors**. Every color field is painted with the color that is written in it. An empty or invalid color switches that color (or function) off. The default colors are the ones of the Visual Studio Code theme "Dark+".
+All colors are set in **Settings -> Extensions -> Prettier Prompt**. Every color field is painted with the color that is written in it. An empty or invalid color switches that color (or function) off. The default colors are the ones of the Visual Studio Code theme "Dark+".
 
 | What | Example | Setting | Default |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ When the cursor is directly before or after a bracket `{}` `[]` `()` `<>`, this 
 
 ### Blocks of 75 tokens
 
-A horizontal line is shown over the text line where a new block of 75 tokens starts (the size of a CLIP block). The tokens are counted by the server, see `scripts/prompt_colors_chunks.py`, with the tokenizer of the loaded model. The block size can be changed in "Chunk block token count" (0=off). "Chunk block line color" empty or invalid = off.
+A horizontal line is shown over the text line where a new block of 75 tokens starts (the size of a CLIP block). The tokens are counted by the server, see `scripts/prettier_prompt_chunks.py`, with the tokenizer of the loaded model. The block size can be changed in "Chunk block token count" (0=off). "Chunk block line color" empty or invalid = off.
 
 ### Tag word popup
 
@@ -100,9 +100,9 @@ How it works:
 - Short words can match an alias by chance (for example `is` is an alias of `rock` in the tag files), the popup then says that the word is an alias.
 - The **source** comes from the name of the file (`danbooru` or `e621`). In the merged file it comes from the category number (up to 5 is danbooru, 6 and more is e621, the same as the TagComplete extension does it). The category names fit to the numbers of the file (the merged file uses the danbooru numbers 0-5 and the e621 numbers + 7).
 - **Middle click** on a tag word opens the page of the tag in a new tab. The site is the source of the tag: the wiki page on `danbooru` (`https://danbooru.donmai.us/wiki_pages/<tag>`) or `e621` (`https://e621.net/wiki_pages/<tag>`). The tag is written like in the tag file (`long_hair`). While the tag file is still loading there is no page yet.
-- The search is done by the server (`scripts/prompt_colors_tags.py`, API `POST /prompt_colors/tag`). The browser only sends the text and the position of the mouse and shows the lines it gets back.
+- The search is done by the server (`scripts/prettier_prompt_tags.py`, API `POST /prettier_prompt/tag`). The browser only sends the text and the position of the mouse and shows the lines it gets back.
 
-The setting is in **Settings -> Extensions -> Prompt Colors**:
+The setting is in **Settings -> Extensions -> Prettier Prompt**:
 
 - **Tag word reference file**: which of the `.csv` files in the `tags` folder is used (right of the delay field). It is read once after the start of the WebUI, so a changed choice needs a restart.
 - **Tag word popup delay in ms**: how long the mouse must rest on a word before the popup appears. Default 500. `0` shows it at once. `-1`, an empty field or a text switches the popup off.

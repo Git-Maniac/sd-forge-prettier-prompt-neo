@@ -1,7 +1,7 @@
 # Finds the blocks of 75 tokens (or another size from the settings) in a prompt (for the "token blocks" display).
 #
 # The browser cannot count CLIP tokens by itself, so it asks this small API:
-#     POST /prompt_colors/chunks    {"text": "the prompt", "size": 75}
+#     POST /prettier_prompt/chunks    {"text": "the prompt", "size": 75}
 # and gets back     {"starts": [123, 250]}
 # That means: block 2 starts at character 123, block 3 starts at character 250.
 # (block 1 always starts at character 0, so it is not in the list)
@@ -279,7 +279,7 @@ def find_chunk_starts(text, size=75):
 
 
 def add_api(demo, app):
-    @app.post("/prompt_colors/chunks")
+    @app.post("/prettier_prompt/chunks")
     def chunks_route(payload: dict = Body(...)):
         text = str(payload.get("text", ""))
 
@@ -294,7 +294,7 @@ def add_api(demo, app):
         try:
             return {"starts": find_chunk_starts(text, size)}
         except Exception as error:
-            print(f"[Prompt Colors] chunk search failed: {error}")
+            print(f"[Prettier Prompt] chunk search failed: {error}")
             return {"starts": []}
 
 

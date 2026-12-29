@@ -16,15 +16,15 @@ It supports:
   
   sd-webui-tagcomplete-neo from eduardoabreu81: <https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo>
 
-## Install
+## 📦 Installation
 
-Go to the `extensions` folder of the WebUI and run:
-
-```
-git clone https://github.com/Git-Maniac/sd-forge-prettier-prompt-neo.git
-```
-
-Then restart the WebUI.
+1. Open Forge Neo
+2. Go to Extensions → Install from URL
+3. Paste:
+   ```
+   https://github.com/Git-Maniac/sd-forge-prettier-prompt-neo
+   ```
+4. Click Install and reload the WebUI
 
 ## Other extensions (optional)
 
